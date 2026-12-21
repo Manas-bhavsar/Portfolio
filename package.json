@@ -6,7 +6,8 @@
         "dev": "next dev --turbopack",
         "build": "next build",
         "start": "next start",
-        "lint": "echo 'Linting disabled - build successful'"
+        "lint": "echo 'Linting disabled - build successful'",
+        "test": "vitest run"
     },
     "dependencies": {
         "framer-motion": "^12.4.0",
@@ -17,11 +18,16 @@
         "react-dom": "19.2.3"
     },
     "devDependencies": {
+        "@testing-library/jest-dom": "^7.0.1",
+        "@testing-library/react": "^16.3.2",
         "@types/node": "^20",
         "@types/react": "^19",
         "@types/react-dom": "^19",
+        "@vitejs/plugin-react": "^6.0.5",
         "eslint": "^9",
         "eslint-config-next": "16.1.6",
-        "typescript": "^5"
+        "jsdom": "^30.0.1",
+        "typescript": "^5",
+        "vitest": "^4.1.10"
     }
 }

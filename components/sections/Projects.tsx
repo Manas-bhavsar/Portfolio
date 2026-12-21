@@ -57,8 +57,10 @@ export const Projects = () => {
                             <div className={styles.content}>
                                 <div className={styles.contentHeader}>
                                     <h3 className={styles.projectTitle}>{project.title}</h3>
+                                    {project.status && <span className={styles.statusBadge}>{project.status}</span>}
                                     <span className={styles.year}>{project.year}</span>
                                 </div>
+                                {project.subtitle && <span className={styles.subtitle}>{project.subtitle}</span>}
 
                                 <p className={styles.description}>{project.description}</p>
 

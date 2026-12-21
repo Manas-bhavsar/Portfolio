@@ -22,9 +22,19 @@ export interface Skill {
     category: 'frontend' | 'backend' | 'tools' | 'other'
 }
 
+/** A named group of skill tags displayed as pills */
+export interface SkillGroup {
+    name: string
+    skills: string[]
+}
+
+/** Optional status for projects */
+export type ProjectStatus = 'Planned' | 'In Progress' | 'Completed'
+
 export interface Project {
     id: string
     title: string
+    subtitle?: string
     description: string
     tech: string[]
     image?: string
@@ -33,6 +43,7 @@ export interface Project {
     featured: boolean
     category: string
     year: string
+    status?: ProjectStatus
 }
 
 export interface Experience {

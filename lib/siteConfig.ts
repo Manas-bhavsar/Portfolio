@@ -1,6 +1,7 @@
 import {
     PersonalInfo,
     Skill,
+    SkillGroup,
     CommunicationSkill,
     Project,
     Experience,
@@ -43,10 +44,7 @@ export const navItems: NavItem[] = [
 ]
 
 // ── Stats ──
-export const stats: Stat[] = [
-    { number: '3+', label: 'Years Experience' },
-    { number: '20+', label: 'Projects Built' },
-]
+export const stats: Stat[] = []
 
 // ── Technical Skills ──
 export const skills: Skill[] = [
@@ -72,13 +70,45 @@ export const communicationSkills: CommunicationSkill[] = [
     { name: 'Team Collaboration', level: 88 },
 ]
 
+// ── Skill Groups ──
+export const skillGroups: SkillGroup[] = [
+    {
+        name: 'Languages',
+        skills: ['TypeScript', 'JavaScript (ES6+)'],
+    },
+    {
+        name: 'Frameworks',
+        skills: ['React', 'Next.js'],
+    },
+    {
+        name: 'Styling',
+        skills: ['Tailwind CSS', 'Framer Motion'],
+    },
+    {
+        name: 'Backend/Tools',
+        skills: ['Node.js', 'REST APIs'],
+    },
+]
+
 // ── Projects ──
 export const projects: Project[] = [
     {
         id: '1',
+        title: 'SalesDesk',
+        description: 'A sales dashboard migrated from localStorage to PostgreSQL + Prisma for multi-device access. Features Excel data import, interactive charts, and real-time statistics with dark/light mode. Hosted on Render + Supabase.',
+        tech: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tailwind CSS'],
+        image: '',
+        liveUrl: 'https://salesdesk.up.railway.app/',
+        githubUrl: 'https://github.com/Manas-bhavsar/Salesdesk',
+        featured: true,
+        category: 'Fullstack',
+        year: '2024',
+    },
+    {
+        id: '2',
         title: 'Mark UI',
-        description: 'Mark UI is a modern, lightweight component library designed for building clean and consistent user interfaces. It offers a curated set of ready-to-use components with a focus on simplicity, performance, and developer experience — making it easy to craft polished web applications without the overhead of complex configuration',
-        tech: ['React', 'Next.JS', 'Tailwind CSS', 'TypeScript'],
+        description: 'A modern component library published to npm as @markui/core. Includes 18 ready-to-use components focused on simplicity and developer experience, used by peers for building clean interfaces.',
+        tech: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript'],
         image: '',
         liveUrl: 'https://markui.vercel.app/',
         githubUrl: 'https://github.com/Manas-bhavsar/mark-ui',
@@ -87,9 +117,20 @@ export const projects: Project[] = [
         year: '2024',
     },
     {
-        id: '2',
+        id: '3',
+        title: 'Job Alert Scraper',
+        description: 'A self-motivated project to solve a personal job-search problem. Will scrape job boards and send curated alerts based on custom filters and preferences.',
+        tech: ['Node.js', 'TypeScript'],
+        image: '',
+        featured: false,
+        category: 'Backend',
+        year: '2025',
+        status: 'Planned',
+    },
+    {
+        id: '4',
         title: 'ResuKnow',
-        description: 'RESUKNOW is an AI-powered resume analysis platform that helps job seekers create optimized, ATS-friendly resumes. It analyzes uploaded resumes and provides real-time feedback on keywords, formatting, and content quality to improve chances of getting shortlisted by recruiters.',
+        description: 'A team project (repo owner: meghp2356) — an AI-powered resume analysis platform. Manas developed the frontend and the API wrapper, enabling real-time feedback on keywords, formatting, and content quality.',
         tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
         image: '',
         liveUrl: 'https://resuknow.vercel.app/',
@@ -99,16 +140,16 @@ export const projects: Project[] = [
         year: '2025',
     },
     {
-        id: '3',
-        title: 'SalesDesk Dashboard',
-        description: 'A comprehensive dashboard application for sales analytics and management. Features include Excel data import, intuitive data tables, interactive charts, and real-time statistics, all wrapped in a premium UI with dark and light modes.',
-        tech: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript'],
+        id: '5',
+        title: 'Doooodle',
+        subtitle: 'Digit/Letter Recognizer',
+        description: 'A CNN-based handwriting recognizer for digits and A–Z letters. Features a live canvas frontend built with Next.js for drawing input. Model training is still in progress.',
+        tech: ['Next.js', 'Python', 'TensorFlow', 'TypeScript'],
         image: '',
-        liveUrl: 'https://salesdesk.up.railway.app/',
-        githubUrl: 'https://github.com/Manas-bhavsar/Salesdesk',
+        githubUrl: 'https://github.com/Manas-bhavsar/Doooodle',
         featured: true,
-        category: 'Fullstack',
-        year: '2024',
+        category: 'ML/Frontend',
+        year: '2025',
     },
 ]
 
@@ -119,10 +160,17 @@ export const experience: Experience[] = [
         title: 'Intern',
         company: 'Ingenious Erectors',
         period: '2025',
-        description: 'During my internship, I worked extensively with PHP to develop a school attendance system, gaining hands-on experience in building real-world applications from the ground up. I was involved in implementing core features and ensuring a smooth, user-friendly interface. This experience strengthened my practical development skills and changed my approach to coding—making me more focused on writing clean, efficient, and user-centered solutions.',
+        description: 'Built a complete attendance system for a school as a PHP full-stack project. Implemented a working database with a multiple account system, enabling teachers and administrators to track attendance records efficiently. This hands-on experience strengthened practical development skills and reinforced a focus on writing clean, user-centered solutions.',
         tech: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
     },
-
+    {
+        id: '2',
+        title: 'Event Organizer',
+        company: 'TechXtreme 2026 & Craftathon',
+        period: '2025-2026',
+        description: 'Organized TechXtreme 2026 and Craftathon events. Managed judge-to-problem-statement matching across 8 tech domains, coordinating logistics and evaluation criteria.',
+        tech: ['Event Management', 'Team Coordination'],
+    },
 ]
 
 // ── Education ──

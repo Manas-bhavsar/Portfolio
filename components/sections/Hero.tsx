@@ -103,20 +103,22 @@ export const Hero = () => {
             </motion.div>
 
             {/* Stats Bar */}
-            <motion.div
-                className={styles.statsBar}
-                initial={{ opacity: 0, filter: 'blur(10px)', y: 20 }}
-                animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-                transition={{ duration: 0.7, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            >
-                {stats.map((stat, i) => (
-                    <div key={stat.label} className={styles.stat}>
-                        <span className={styles.statNum}>{stat.number}</span>
-                        <span className={styles.statLabel}>{stat.label}</span>
-                        {i < stats.length - 1 && <div className={styles.statDivider} />}
-                    </div>
-                ))}
-            </motion.div>
+            {stats.length > 0 && (
+                <motion.div
+                    className={styles.statsBar}
+                    initial={{ opacity: 0, filter: 'blur(10px)', y: 20 }}
+                    animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                >
+                    {stats.map((stat, i) => (
+                        <div key={stat.label} className={styles.stat}>
+                            <span className={styles.statNum}>{stat.number}</span>
+                            <span className={styles.statLabel}>{stat.label}</span>
+                            {i < stats.length - 1 && <div className={styles.statDivider} />}
+                        </div>
+                    ))}
+                </motion.div>
+            )}
 
             {/* Social Links */}
             <motion.div

@@ -4,7 +4,7 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 
 export const metadata: Metadata = {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+    metadataBase: new URL('https://manas-bhavsar.vercel.app'),
     icons: {
         icon: '/favicon.svg',
     },
