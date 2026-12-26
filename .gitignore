@@ -39,4 +39,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 TODO.md
-/.kiro
+/.kiro/*
+!/.kiro/steering/
+!/.kiro/specs/
