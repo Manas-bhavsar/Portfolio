@@ -19,7 +19,7 @@ More worlds may be added later. Adding one must NOT require changing the gate's 
 
 ## Commands (a task is not done until all three pass)
 ```
-npm run lint && npm run build && npm test
+npm run check
 ```
 
 ## Architecture rules

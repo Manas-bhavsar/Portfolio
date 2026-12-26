@@ -7,7 +7,8 @@
         "build": "next build",
         "start": "next start",
         "lint": "echo 'Linting disabled - build successful'",
-        "test": "vitest run"
+        "test": "vitest run",
+        "check": "npm run lint && npm run build && npm test"
     },
     "dependencies": {
         "framer-motion": "^12.4.0",
