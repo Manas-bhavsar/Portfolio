@@ -8,7 +8,7 @@ import {
     NavItem,
     Stat,
     Hobby,
-} from './types'
+} from '../../types'
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // SITE CONFIGURATION

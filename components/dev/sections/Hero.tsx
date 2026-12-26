@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { personalInfo, stats, socialLinks } from '@/lib/siteConfig'
+import { personalInfo, stats, socialLinks } from '@/lib/worlds/dev/config'
 import { ArrowDown } from 'lucide-react'
 import styles from './Hero.module.css'
 
@@ -34,7 +34,7 @@ export const Hero = () => {
             <motion.div className={styles.nameBlock} style={{ y: nameY, opacity }}>
                 <h1 className={styles.name}>
                     <span className={styles.nameRow}>
-                        {firstNameLetters.map((letter, i) => (
+                        {firstNameLetters.map((letter: string, i) => (
                             <motion.span
                                 key={`first-${i}`}
                                 className={styles.letter}
@@ -52,7 +52,7 @@ export const Hero = () => {
                         ))}
                     </span>
                     <span className={styles.nameRow}>
-                        {lastNameLetters.map((letter, i) => (
+                        {lastNameLetters.map((letter: string, i) => (
                             <motion.span
                                 key={`last-${i}`}
                                 className={styles.letter}

@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { skillGroups } from '@/lib/siteConfig'
+import { skillGroups } from '@/lib/worlds/dev/config'
 import styles from './Skills.module.css'
 
 export default function Skills() {
@@ -29,7 +29,7 @@ export default function Skills() {
                         >
                             <h3 className={styles.groupTitle}>{group.name}</h3>
                             <div className={styles.tags}>
-                                {group.skills.map((skill) => (
+                                {group.skills.map((skill: string) => (
                                     <span key={skill} className={styles.tag}>
                                         {skill}
                                     </span>

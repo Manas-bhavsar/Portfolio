@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { personalInfo } from '@/lib/siteConfig'
+import { personalInfo } from '@/lib/worlds/dev/config'
 import { ArrowUpRight } from 'lucide-react'
 import styles from './About.module.css'
 

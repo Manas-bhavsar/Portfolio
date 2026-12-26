@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { education } from '@/lib/siteConfig'
+import { education } from '@/lib/worlds/dev/config'
 import styles from './Education.module.css'
 
 export const Education = () => {

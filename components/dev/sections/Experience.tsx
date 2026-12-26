@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { experience } from '@/lib/siteConfig'
+import { experience } from '@/lib/worlds/dev/config'
 import styles from './Experience.module.css'
 
 export const Experience = () => {
@@ -46,7 +46,7 @@ export const Experience = () => {
                                 </div>
 
                                 <div className={styles.techRow}>
-                                    {exp.tech.map((t) => (
+                                    {exp.tech.map((t: string) => (
                                         <span key={t} className={styles.techTag}>{t}</span>
                                     ))}
                                 </div>

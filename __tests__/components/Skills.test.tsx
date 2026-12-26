@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import Skills from '@/components/sections/Skills'
-import { skillGroups } from '@/lib/siteConfig'
+import Skills from '@/components/dev/sections/Skills'
+import { skillGroups } from '@/lib/worlds/dev/config'
 
 // Mock framer-motion to render as plain divs
 vi.mock('framer-motion', () => ({

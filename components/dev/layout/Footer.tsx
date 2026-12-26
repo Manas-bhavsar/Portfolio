@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { personalInfo, socialLinks } from '@/lib/siteConfig'
+import { personalInfo, socialLinks } from '@/lib/worlds/dev/config'
 import styles from './Footer.module.css'
 
 export const Footer = () => {

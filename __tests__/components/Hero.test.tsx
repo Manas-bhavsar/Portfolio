@@ -18,14 +18,14 @@ vi.mock('lucide-react', () => ({
 }))
 
 // Mock CSS modules
-vi.mock('@/components/sections/Hero.module.css', () => ({
+vi.mock('@/components/dev/sections/Hero.module.css', () => ({
     default: new Proxy({}, { get: (_, prop) => prop as string }),
 }))
 
 describe('Hero - Stats Bar conditional rendering', () => {
     it('does NOT render .statsBar element when stats array is empty', async () => {
         // Mock siteConfig with empty stats
-        vi.doMock('@/lib/siteConfig', () => ({
+        vi.doMock('@/lib/worlds/dev/config', () => ({
             personalInfo: {
                 name: 'Test User',
                 firstName: 'Test',
@@ -45,7 +45,7 @@ describe('Hero - Stats Bar conditional rendering', () => {
         }))
 
         // Dynamically import Hero after mocking
-        const { Hero } = await import('@/components/sections/Hero')
+        const { Hero } = await import('@/components/dev/sections/Hero')
         const { container } = render(<Hero />)
 
         const statsBar = container.querySelector('.statsBar')
@@ -71,12 +71,12 @@ describe('Hero - Stats Bar conditional rendering', () => {
             ArrowDown: () => <svg data-testid="arrow-down" />,
         }))
 
-        vi.doMock('@/components/sections/Hero.module.css', () => ({
+        vi.doMock('@/components/dev/sections/Hero.module.css', () => ({
             default: new Proxy({}, { get: (_, prop) => prop as string }),
         }))
 
         // Mock siteConfig with non-empty stats
-        vi.doMock('@/lib/siteConfig', () => ({
+        vi.doMock('@/lib/worlds/dev/config', () => ({
             personalInfo: {
                 name: 'Test User',
                 firstName: 'Test',
@@ -99,7 +99,7 @@ describe('Hero - Stats Bar conditional rendering', () => {
         }))
 
         // Dynamically import Hero after mocking
-        const { Hero } = await import('@/components/sections/Hero')
+        const { Hero } = await import('@/components/dev/sections/Hero')
         const { container } = render(<Hero />)
 
         const statsBar = container.querySelector('.statsBar')

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { personalInfo, navItems } from '@/lib/siteConfig'
+import { personalInfo, navItems } from '@/lib/worlds/dev/config'
 import { ArrowUpRight } from 'lucide-react'
 import styles from './Navbar.module.css'
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { navItems } from '@/lib/siteConfig'
+import { navItems } from '@/lib/worlds/dev/config'
 import styles from './Contents.module.css'
 
 export const Contents = () => {

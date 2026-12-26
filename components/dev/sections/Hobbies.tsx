@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { hobbies } from '@/lib/siteConfig'
+import { hobbies } from '@/lib/worlds/dev/config'
 import styles from './Hobbies.module.css'
 
 export const Hobbies = () => {

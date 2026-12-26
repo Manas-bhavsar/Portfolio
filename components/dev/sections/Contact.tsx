@@ -2,7 +2,7 @@
 
 import { useState, FormEvent } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { personalInfo, socialLinks } from '@/lib/siteConfig'
+import { personalInfo, socialLinks } from '@/lib/worlds/dev/config'
 import { ArrowUpRight, Send } from 'lucide-react'
 import styles from './Contact.module.css'
 

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { projects } from '@/lib/siteConfig'
+import { projects } from '@/lib/worlds/dev/config'
 import { ArrowUpRight } from 'lucide-react'
 import styles from './Projects.module.css'
 
@@ -65,7 +65,7 @@ export const Projects = () => {
                                 <p className={styles.description}>{project.description}</p>
 
                                 <div className={styles.techRow}>
-                                    {project.tech.slice(0, 3).map((t) => (
+                                    {project.tech.slice(0, 3).map((t: string) => (
                                         <span key={t} className={styles.techTag}>{t}</span>
                                     ))}
                                 </div>

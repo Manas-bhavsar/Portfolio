@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
-import { Experience } from '@/components/sections/Experience'
+import { Experience } from '@/components/dev/sections/Experience'
 
 // Mock framer-motion to render as plain elements
 vi.mock('framer-motion', () => ({

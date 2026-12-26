@@ -7,8 +7,8 @@ import type { Project } from '@/lib/types'
 // custom project arrays without module-cache tricks.
 let mockProjects: Project[] | null = null
 
-vi.mock('@/lib/siteConfig', async (importOriginal) => {
-    const real = await importOriginal<typeof import('@/lib/siteConfig')>()
+vi.mock('@/lib/worlds/dev/config', async (importOriginal) => {
+    const real = await importOriginal<typeof import('@/lib/worlds/dev/config')>()
     return {
         ...real,
         get projects() {
@@ -47,7 +47,7 @@ function filterProps(props: Record<string, any>) {
     return rest
 }
 
-import { Projects } from '@/components/sections/Projects'
+import { Projects } from '@/components/dev/sections/Projects'
 
 beforeEach(() => {
     // Reset to real data before each test
