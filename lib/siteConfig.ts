@@ -1,12 +1,9 @@
 import {
     PersonalInfo,
-    Skill,
     SkillGroup,
-    CommunicationSkill,
     Project,
     Experience,
     Education,
-    Testimonial,
     SocialLink,
     NavItem,
     Stat,
@@ -45,32 +42,6 @@ export const navItems: NavItem[] = [
 
 // ── Stats ──
 export const stats: Stat[] = []
-
-// ── Technical Skills ──
-export const skills: Skill[] = [
-    { name: 'React / Next.js', level: 90, category: 'frontend' },
-    { name: 'TypeScript', level: 85, category: 'frontend' },
-    { name: 'JavaScript (ES6+)', level: 92, category: 'frontend' },
-    { name: 'HTML5 / CSS3', level: 95, category: 'frontend' },
-    { name: 'Tailwind CSS', level: 88, category: 'frontend' },
-    { name: 'Framer Motion', level: 80, category: 'frontend' },
-    { name: 'Node.js', level: 70, category: 'backend' },
-    { name: 'REST APIs', level: 78, category: 'backend' },
-    { name: 'Git / GitHub', level: 85, category: 'tools' },
-    { name: 'Figma', level: 75, category: 'tools' },
-    { name: 'Vercel', level: 82, category: 'tools' },
-]
-
-// ── Communication Skills ──
-export const communicationSkills: CommunicationSkill[] = [
-    { name: 'English', level: 90 },
-    { name: 'Gujarati', level: 95 },
-    { name: 'Hindi', level: 95 },
-    { name: 'Technical Writing', level: 80 },
-    { name: 'Team Collaboration', level: 88 },
-]
-
-// ── Skill Groups ──
 export const skillGroups: SkillGroup[] = [
     {
         name: 'Languages',
@@ -117,17 +88,6 @@ export const projects: Project[] = [
         year: '2024',
     },
     {
-        id: '3',
-        title: 'Job Alert Scraper',
-        description: 'A self-motivated project to solve a personal job-search problem. Will scrape job boards and send curated alerts based on custom filters and preferences.',
-        tech: ['Node.js', 'TypeScript'],
-        image: '',
-        featured: false,
-        category: 'Backend',
-        year: '2025',
-        status: 'Planned',
-    },
-    {
         id: '4',
         title: 'ResuKnow',
         description: 'A team project (repo owner: meghp2356) — an AI-powered resume analysis platform. Manas developed the frontend and the API wrapper, enabling real-time feedback on keywords, formatting, and content quality.',
@@ -146,7 +106,7 @@ export const projects: Project[] = [
         description: 'A CNN-based handwriting recognizer for digits and A–Z letters. Features a live canvas frontend built with Next.js for drawing input. Model training is still in progress.',
         tech: ['Next.js', 'Python', 'TensorFlow', 'TypeScript'],
         image: '',
-        githubUrl: 'https://github.com/Manas-bhavsar/Doooodle',
+        githubUrl: 'https://github.com/akshatsoni2830/dooodleeeee',
         featured: true,
         category: 'ML/Frontend',
         year: '2025',
@@ -189,31 +149,6 @@ export const education: Education[] = [
         period: '2025 — 2028',
         description: 'Science stream with Computer Science. Scored 92% in board examinations.',
     },
-]
-
-// ── Testimonials ──
-export const testimonials: Testimonial[] = [
-    // {
-    //     id: '1',
-    //     name: 'Alex Chen',
-    //     role: 'Product Manager',
-    //     company: 'TechCorp',
-    //     text: 'Manas delivered an exceptional frontend that exceeded our expectations. His attention to performance and accessibility set him apart.',
-    // },
-    // {
-    //     id: '2',
-    //     name: 'Sarah Johnson',
-    //     role: 'CTO',
-    //     company: 'StartupHub',
-    //     text: 'Working with Manas was a game-changer. He transformed our legacy UI into a modern, responsive application that our users love.',
-    // },
-    // {
-    //     id: '3',
-    //     name: 'David Park',
-    //     role: 'Design Lead',
-    //     company: 'CreativeStudio',
-    //     text: 'Manas has a rare ability to translate complex designs into flawless code. His eye for detail and smooth animations bring designs to life.',
-    // },
 ]
 
 // ── Social Links ──

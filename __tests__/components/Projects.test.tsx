@@ -12,6 +12,7 @@ vi.mock('framer-motion', () => ({
 
 // Mock next/image to render a plain img tag
 vi.mock('next/image', () => ({
+    // eslint-disable-next-line @next/next/no-img-element -- test mock; next/image cannot be used in Vitest/jsdom
     default: ({ src, alt, ...props }: any) => <img src={src} alt={alt} />,
 }))
 

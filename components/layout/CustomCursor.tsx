@@ -12,6 +12,7 @@ export const CustomCursor = () => {
     const pathname = usePathname()
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional hydration guard: setMounted(true) must run synchronously to avoid SSR mismatch
         setMounted(true)
         const handleMouseMove = (e: MouseEvent) => {
             setMousePosition({ x: e.clientX, y: e.clientY })
@@ -48,6 +49,7 @@ export const CustomCursor = () => {
 
     // Reset hover state on route change
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset: clearing stale hover state when the route changes is correct effect usage
         setIsHovering(false)
     }, [pathname])
 

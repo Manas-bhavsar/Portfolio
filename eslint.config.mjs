@@ -1,24 +1,14 @@
-import js from '@eslint/js';
+import nextConfig from 'eslint-config-next'
 
 export default [
-  js.configs.recommended,
+  ...nextConfig,
   {
-    ignores: ['.next/**', 'node_modules/**', '*.config.*'],
+    // Additional ignores on top of what eslint-config-next already ignores
+    ignores: [
+      'node_modules/**',
+      '.kiro/**',
+      'docs/**',
+      '*.config.*',
+    ],
   },
-  {
-    files: ['**/*.{js,jsx,ts,tsx}'],
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-      parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
-    },
-    rules: {
-      'no-unused-vars': 'off', // TypeScript handles this
-      'no-undef': 'off', // TypeScript handles this
-    },
-  },
-];
+]

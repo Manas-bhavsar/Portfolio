@@ -153,7 +153,7 @@ export const Contact = () => {
                                     <span className={styles.successIcon}>✓</span>
                                 </div>
                                 <h3 className={styles.successTitle}>Message Sent!</h3>
-                                <p className={styles.successText}>Thank you for reaching out. I've successfully received your message and will get back to you as soon as possible.</p>
+                                <p className={styles.successText}>Thank you for reaching out. I&apos;ve successfully received your message and will get back to you as soon as possible.</p>
                                 <button type="button" className={styles.submitBtn} onClick={() => setStatus('idle')} style={{ marginTop: '1.5rem' }}>
                                     Send Another Message
                                 </button>

@@ -16,12 +16,6 @@ export interface PersonalInfo {
     avatarUrl?: string
 }
 
-export interface Skill {
-    name: string
-    level: number // 0-100
-    category: 'frontend' | 'backend' | 'tools' | 'other'
-}
-
 /** A named group of skill tags displayed as pills */
 export interface SkillGroup {
     name: string
@@ -64,14 +58,6 @@ export interface Education {
     description: string
 }
 
-export interface Testimonial {
-    id: string
-    name: string
-    role: string
-    company: string
-    text: string
-}
-
 export interface SocialLink {
     name: string
     url: string
@@ -93,23 +79,4 @@ export interface Hobby {
     name: string
     description: string
     icon: string
-}
-
-export interface CommunicationSkill {
-    name: string
-    level: number
-}
-
-export interface SiteConfig {
-    personalInfo: PersonalInfo
-    navItems: NavItem[]
-    stats: Stat[]
-    skills: Skill[]
-    communicationSkills: CommunicationSkill[]
-    projects: Project[]
-    experience: Experience[]
-    education: Education[]
-    testimonials: Testimonial[]
-    socialLinks: SocialLink[]
-    hobbies: Hobby[]
 }
