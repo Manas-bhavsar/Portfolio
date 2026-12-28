@@ -1,5 +1,6 @@
 .projects {
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     padding: var(--section-padding) var(--gutter);
@@ -47,9 +48,11 @@
     overflow: hidden;
 }
 
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(10, 10, 10, 0.08);
+@media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(10, 10, 10, 0.08);
+    }
 }
 
 .imageArea {
@@ -169,10 +172,14 @@
     text-transform: uppercase;
     color: var(--color-text);
     transition: opacity var(--duration-fast);
+    /* 44px tap target */
+    min-height: 44px;
 }
 
-.link:hover {
-    opacity: 0.6;
+@media (hover: hover) and (pointer: fine) {
+    .link:hover {
+        opacity: 0.6;
+    }
 }
 
 @media (max-width: 1024px) {

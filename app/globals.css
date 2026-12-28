@@ -1,6 +1,22 @@
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    EDITORIAL PORTFOLIO — GLOBAL STYLES
    Inspired by magazine/editorial design
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   RESPONSIVE CONVENTIONS
+   ─────────────────────────────────────────────
+   Mobile-first: base CSS targets phones; min-width media queries add
+   layout for wider viewports. Breakpoint constants (px, never use CSS
+   variables in media queries):
+     640px  — large phone / small tablet
+    1024px  — tablet landscape / small laptop
+    1440px  — desktop
+   Full-height sections use the fallback pair:
+     min-height: 100vh; min-height: 100svh;
+   Fixed full-screen overlays use:
+     height: 100vh; height: 100dvh;
+   Hover-only styles are wrapped in:
+     @media (hover: hover) and (pointer: fine) { ... }
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 /* ── CSS Custom Properties ── */
@@ -163,6 +179,7 @@ ul, ol {
 /* ── Section Container ── */
 .section {
   min-height: 100vh;
+  min-height: 100svh;
   padding: var(--section-padding) var(--gutter);
   position: relative;
   display: flex;
@@ -213,8 +230,10 @@ ul, ol {
   border-radius: 3px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+  }
 }
 
 /* ── Custom Cursor ── */

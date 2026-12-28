@@ -1,5 +1,6 @@
 .section {
     min-height: 100vh;
+    min-height: 100svh;
     padding: var(--section-padding);
     background: var(--color-bg-alt);
 }
@@ -67,8 +68,10 @@
     transition: border-color var(--duration-fast);
 }
 
-.tag:hover {
-    border-color: var(--color-text);
+@media (hover: hover) and (pointer: fine) {
+    .tag:hover {
+        border-color: var(--color-text);
+    }
 }
 
 @media (max-width: 768px) {

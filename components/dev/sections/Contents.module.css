@@ -1,5 +1,6 @@
 .contents {
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     padding: var(--section-padding) var(--gutter);
@@ -43,14 +44,18 @@
     text-align: left;
     width: 100%;
     transition: padding-left 0.4s var(--ease-out-expo);
+    /* 44px tap target */
+    min-height: 44px;
 }
 
 .item:first-child {
     border-top: 1px solid var(--color-border);
 }
 
-.item:hover {
-    padding-left: 1rem;
+@media (hover: hover) and (pointer: fine) {
+    .item:hover {
+        padding-left: 1rem;
+    }
 }
 
 .number {

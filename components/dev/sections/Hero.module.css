@@ -1,5 +1,6 @@
 .hero {
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -155,6 +156,10 @@
     color: var(--color-text-muted);
     transition: color var(--duration-fast);
     position: relative;
+    /* 44px tap target */
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 }
 
 .socialLink::after {
@@ -168,12 +173,14 @@
     transition: width 0.4s var(--ease-out-expo);
 }
 
-.socialLink:hover {
-    color: var(--color-text);
-}
+@media (hover: hover) and (pointer: fine) {
+    .socialLink:hover {
+        color: var(--color-text);
+    }
 
-.socialLink:hover::after {
-    width: 100%;
+    .socialLink:hover::after {
+        width: 100%;
+    }
 }
 
 /* Scroll Indicator */

@@ -1,5 +1,6 @@
 .experience {
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     padding: var(--section-padding) var(--gutter);
@@ -52,8 +53,10 @@
     transition: transform 0.4s var(--ease-out-expo);
 }
 
-.card:hover {
-    transform: translateY(-4px);
+@media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        transform: translateY(-4px);
+    }
 }
 
 .cardInner {

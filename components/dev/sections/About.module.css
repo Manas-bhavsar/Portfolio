@@ -1,5 +1,6 @@
 .about {
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     padding: var(--section-padding) var(--gutter);
@@ -164,11 +165,15 @@
         transform var(--duration-fast);
     align-self: flex-start;
     margin-top: 0.5rem;
+    /* 44px tap target */
+    min-height: 44px;
 }
 
-.resumeBtn:hover {
-    opacity: 0.85;
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .resumeBtn:hover {
+        opacity: 0.85;
+        transform: translateY(-2px);
+    }
 }
 
 @media (max-width: 768px) {

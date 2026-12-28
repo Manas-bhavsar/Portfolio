@@ -10,6 +10,12 @@ vi.mock('framer-motion', () => ({
     },
     useScroll: () => ({ scrollYProgress: { get: () => 0 } }),
     useTransform: () => ({ get: () => 0 }),
+    useReducedMotion: () => false,
+}))
+
+// Mock useMediaQuery so tests don't require window.matchMedia
+vi.mock('@/lib/hooks/useMediaQuery', () => ({
+    useMediaQuery: () => false,
 }))
 
 // Mock lucide-react
@@ -65,10 +71,15 @@ describe('Hero - Stats Bar conditional rendering', () => {
             },
             useScroll: () => ({ scrollYProgress: { get: () => 0 } }),
             useTransform: () => ({ get: () => 0 }),
+            useReducedMotion: () => false,
         }))
 
         vi.doMock('lucide-react', () => ({
             ArrowDown: () => <svg data-testid="arrow-down" />,
+        }))
+
+        vi.doMock('@/lib/hooks/useMediaQuery', () => ({
+            useMediaQuery: () => false,
         }))
 
         vi.doMock('@/components/dev/sections/Hero.module.css', () => ({

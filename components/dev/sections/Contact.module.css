@@ -1,5 +1,6 @@
 .contact {
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     padding: var(--section-padding) var(--gutter);
@@ -75,10 +76,14 @@
     align-items: center;
     gap: 0.375rem;
     transition: opacity var(--duration-fast);
+    /* 44px tap target */
+    min-height: 44px;
 }
 
-.infoValue:hover {
-    opacity: 0.6;
+@media (hover: hover) and (pointer: fine) {
+    .infoValue:hover {
+        opacity: 0.6;
+    }
 }
 
 .socialBlock {
@@ -111,10 +116,14 @@
     gap: 0.25rem;
     color: var(--color-text);
     transition: opacity var(--duration-fast);
+    /* 44px tap target */
+    min-height: 44px;
 }
 
-.socialLink:hover {
-    opacity: 0.5;
+@media (hover: hover) and (pointer: fine) {
+    .socialLink:hover {
+        opacity: 0.5;
+    }
 }
 
 .sectionLetter {
@@ -197,11 +206,15 @@
     transition: opacity var(--duration-fast),
         transform var(--duration-fast);
     margin-top: 0.5rem;
+    /* 44px tap target */
+    min-height: 44px;
 }
 
-.submitBtn:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .submitBtn:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+    }
 }
 
 .submitBtn:disabled {

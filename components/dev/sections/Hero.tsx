@@ -1,19 +1,11 @@
 'use client'
 
 import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { personalInfo, stats, socialLinks } from '@/lib/worlds/dev/config'
 import { ArrowDown } from 'lucide-react'
+import { useMediaQuery } from '@/lib/hooks/useMediaQuery'
 import styles from './Hero.module.css'
-
-const letterVariants = {
-    hidden: { clipPath: 'inset(100% 0% 0% 0%)', filter: 'blur(10px)', y: 40 },
-    visible: {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        filter: 'blur(0px)',
-        y: 0,
-    },
-}
 
 export const Hero = () => {
     const ref = useRef<HTMLElement>(null)
@@ -24,6 +16,49 @@ export const Hero = () => {
 
     const nameY = useTransform(scrollYProgress, [0, 1], [0, -100])
     const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
+
+    const prefersReducedMotion = useReducedMotion()
+    const isSmallScreen = useMediaQuery('(max-width: 640px)')
+    // Disable blur when the user prefers reduced motion or on small screens
+    const disableBlur = prefersReducedMotion || isSmallScreen
+
+    const letterVariants = {
+        hidden: {
+            clipPath: 'inset(100% 0% 0% 0%)',
+            filter: disableBlur ? 'blur(0px)' : 'blur(10px)',
+            y: 40,
+        },
+        visible: {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            filter: 'blur(0px)',
+            y: 0,
+        },
+    }
+
+    const infoGridVariants = {
+        hidden: { opacity: 0, filter: disableBlur ? 'blur(0px)' : 'blur(10px)', y: 30 },
+        visible: { opacity: 1, filter: 'blur(0px)', y: 0 },
+    }
+
+    const statsBarVariants = {
+        hidden: { opacity: 0, filter: disableBlur ? 'blur(0px)' : 'blur(10px)', y: 20 },
+        visible: { opacity: 1, filter: 'blur(0px)', y: 0 },
+    }
+
+    const socialsVariants = {
+        hidden: { opacity: 0, filter: disableBlur ? 'blur(0px)' : 'blur(10px)' },
+        visible: { opacity: 1, filter: 'blur(0px)' },
+    }
+
+    const scrollIndicatorVariants = {
+        hidden: { opacity: 0, filter: disableBlur ? 'blur(0px)' : 'blur(5px)' },
+        visible: { opacity: 1, filter: 'blur(0px)' },
+    }
+
+    const pageNumberVariants = {
+        hidden: { opacity: 0, filter: disableBlur ? 'blur(0px)' : 'blur(5px)' },
+        visible: { opacity: 1, filter: 'blur(0px)' },
+    }
 
     const firstNameLetters = personalInfo.firstName.toUpperCase().split('')
     const lastNameLetters = personalInfo.lastName.toUpperCase().split('')
@@ -75,8 +110,9 @@ export const Hero = () => {
             {/* Info Grid */}
             <motion.div
                 className={styles.infoGrid}
-                initial={{ opacity: 0, filter: 'blur(10px)', y: 30 }}
-                animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+                initial="hidden"
+                animate="visible"
+                variants={infoGridVariants}
                 transition={{ duration: 0.7, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             >
                 <div className={styles.infoItem}>
@@ -106,8 +142,9 @@ export const Hero = () => {
             {stats.length > 0 && (
                 <motion.div
                     className={styles.statsBar}
-                    initial={{ opacity: 0, filter: 'blur(10px)', y: 20 }}
-                    animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+                    initial="hidden"
+                    animate="visible"
+                    variants={statsBarVariants}
                     transition={{ duration: 0.7, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 >
                     {stats.map((stat, i) => (
@@ -123,8 +160,9 @@ export const Hero = () => {
             {/* Social Links */}
             <motion.div
                 className={styles.socials}
-                initial={{ opacity: 0, filter: 'blur(10px)' }}
-                animate={{ opacity: 1, filter: 'blur(0px)' }}
+                initial="hidden"
+                animate="visible"
+                variants={socialsVariants}
                 transition={{ duration: 0.7, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
                 {socialLinks.map((link) => (
@@ -152,8 +190,9 @@ export const Hero = () => {
             {/* Scroll Indicator */}
             <motion.div
                 className={styles.scrollIndicator}
-                initial={{ opacity: 0, filter: 'blur(5px)' }}
-                animate={{ opacity: 1, filter: 'blur(0px)' }}
+                initial="hidden"
+                animate="visible"
+                variants={scrollIndicatorVariants}
                 transition={{ duration: 0.7, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
                 <motion.div
@@ -168,8 +207,9 @@ export const Hero = () => {
             {/* Decorative Page Number */}
             <motion.span
                 className={styles.pageNumber}
-                initial={{ opacity: 0, filter: 'blur(5px)' }}
-                animate={{ opacity: 1, filter: 'blur(0px)' }}
+                initial="hidden"
+                animate="visible"
+                variants={pageNumberVariants}
                 transition={{ duration: 0.7, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
                 01

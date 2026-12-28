@@ -1,5 +1,8 @@
 .footer {
     padding: 3rem var(--gutter);
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+    padding-bottom: max(3rem, calc(2rem + env(safe-area-inset-bottom)));
     background: var(--color-surface-dark);
     color: var(--color-text-inverse);
 }
@@ -37,10 +40,16 @@
     text-transform: uppercase;
     color: rgba(245, 240, 235, 0.5);
     transition: color var(--duration-fast);
+    /* 44px tap target */
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 }
 
-.link:hover {
-    color: var(--color-text-inverse);
+@media (hover: hover) and (pointer: fine) {
+    .link:hover {
+        color: var(--color-text-inverse);
+    }
 }
 
 .bottom {
