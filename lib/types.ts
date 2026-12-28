@@ -80,3 +80,17 @@ export interface Hobby {
     description: string
     icon: string
 }
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// WORLDS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+export interface WorldConfig {
+    slug: string
+    title: string
+    tagline: string
+    href: string
+    accent: string
+    avatar: string
+    status?: 'live' | 'soon'
+}
