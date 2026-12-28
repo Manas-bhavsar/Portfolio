@@ -1,6 +1,20 @@
 import type { Metadata } from 'next'
+import { Anton, Inter } from 'next/font/google'
 import { SmoothScroll } from '@/components/dev/layout/SmoothScroll'
 import { CustomCursor } from '@/components/dev/layout/CustomCursor'
+
+const anton = Anton({
+    weight: '400',
+    subsets: ['latin'],
+    variable: '--font-anton',
+    display: 'swap',
+})
+
+const inter = Inter({
+    subsets: ['latin'],
+    variable: '--font-inter',
+    display: 'swap',
+})
 
 export const metadata: Metadata = {
     title: 'Manas Bhavsar — Frontend Developer',
@@ -40,7 +54,7 @@ export default function DevLayout({
     children: React.ReactNode
 }>) {
     return (
-        <div data-world="dev">
+        <div data-world="dev" className={`${anton.variable} ${inter.variable}`}>
             <CustomCursor />
             <SmoothScroll>
                 {children}
